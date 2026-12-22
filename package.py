@@ -9,8 +9,8 @@ families={'Mono':('0.4','Regular','Editors and terminals','monospace'),'Sans':('
 html=(src/'Leet-Type-0.4.html').read_bytes()
 for single in [None,*families]:
  name='Leet'+single+'-'+families[single][0] if single else 'LeetType-0.4'
- ofl=root/'OFL.txt' if not single else root/'src'/('grid' if single=='Grid' else 'type')/'OFL.txt'
- items={'OFL.txt':ofl.read_bytes(),'LICENSE':(root/'LICENSE').read_bytes()}
+ ofl=root/'LICENSE' if not single else root/'src'/('grid' if single=='Grid' else 'type')/'OFL.txt'
+ items={'OFL.txt':ofl.read_bytes(),'LICENSE':(root/'MIT.txt').read_bytes()}
  info=['# '+name,'Regular 400 · SIL OFL 1.1 · The Leet Labs','Open the TTF in Desktop to install. Disable older versions of the same family first. For web use copy Web intact and link Web/fonts.css. Keep OFL.txt with the fonts. LICENSE (MIT) covers the stylesheet.']
  if not single:
   items['Preview.html']=html

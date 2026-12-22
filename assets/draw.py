@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 TYPE = HERE.parent / "src/type"
 LINES = {l[0]: l[2:] for l in (TYPE / "paths.txt").read_text().splitlines() if l}
 SX, SY, PEN = 9.65, 10, 8.65  # Leet Sans, from src/type/build.py
-THEMES = {"light": ("#26282a", "#c2491d", "#6b6f73"), "dark": ("#f3f2ed", "#ffa371", "#9a9da3")}
+THEMES = {"light": ("#17191b", "#a33700", "#57606a"), "dark": ("#f3f2ed", "#ffa172", "#9a9da3")}
 num = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
 FONTS = {}
 
@@ -64,38 +64,52 @@ def place(char, size, x, baseline):
     return f"matrix({num(SX*k)} 0 0 {num(SY*k)} {num(x + (lsb - SX*left_edge(char))*k)} {num(baseline - 720*k)})"
 
 
-def save(name, height, label, body, style=""):
+def save(name, height, label, body):
     for theme, colors in THEMES.items():
         (HERE / f"{name}-{theme}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {height}" width="840" height="{height}" '
-            f'role="img" aria-label="{label}">{style}{body(*colors)}</svg>\n')
+            f'role="img" aria-label="{label}">{body(*colors)}</svg>\n')
 
 
-def hero(ink, accent, _):
-    """The name goes from bare source lines to finished letters."""
-    word, size = "Leet Type", 181
-    drawn = [c for c in word if c != " "]
-    out, x, i = "", -5, 0
-    for char, (_, pos) in zip(word, shape("Sans", word)):
-        if char != " ":
-            weight = PEN * (i / (len(drawn) - 1)) ** 1.15
-            line = max(1.15, 2.6 - i * 0.21)
-            at = place(char, size, x, 148)
-            out += f'<g transform="{at}" fill="none" stroke-miterlimit="2">'
-            source = f'<path class="l" pathLength="1" style="animation-delay:{num(i*.04)}s" stroke="{accent}" stroke-width="{num(line)}" d="{LINES[char]}"/>'
-            solid = f'<path class="w" style="animation-delay:{num(.6 + i*.06)}s" stroke="{ink}" stroke-width="{num(weight)}" d="{LINES[char]}"/>'
-            # The last letter is finished, so its ink covers the source line.
-            out += source + solid if i == len(drawn) - 1 else solid + source if weight > line else source
-            out += "</g>"
-            i += 1
-        x += pos.x_advance * size / 1000
-    assert x <= 836, x
+def hero(ink, accent, soft):
+    """The name, then the easily confused characters in all three fonts."""
+    left, right = 72, 768
+    size = 100 * (right - left) / text("Grid", "Leet Type", 100, 0, 0, ink)[1]
+    out, _ = text("Grid", "Leet Type", size, left, 124, ink)
+    sample = 36
+    width = lambda name: text(name, "0Oo 1Il", sample, 0, 0, ink)[1]
+    for name, x in (("Grid", left), ("Sans", (left + right - width("Sans")) / 2), ("Mono", right - width("Mono"))):
+        zero, after = text(name, "0", sample, x, 200, accent)
+        rest, _ = text(name, "Oo 1Il", sample, after, 200, soft)
+        out += zero + rest
     return out
 
 
-HERO_STYLE = ("<style>.l{animation:l .8s ease-in-out backwards}.w{animation:w .7s ease-out backwards}"
-              "@keyframes l{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}@keyframes w{from{stroke-width:0}}"
-              "@media(prefers-reduced-motion:reduce){.l,.w{animation:none}}</style>")
+def spaced(name, string, size, y, fill, gap):
+    """One centered line with even space between the characters."""
+    f = font(name)[0]
+    cmap, scale = f.getBestCmap(), size / f["head"].unitsPerEm
+    widths = [f["hmtx"][cmap[ord(c)]][0] * scale + gap for c in string]
+    x, out = (840 - sum(widths) + gap) / 2, ""
+    for char, width in zip(string, widths):
+        out += text(name, char, size, x, y, fill)[0]
+        x += width
+    return out
+
+
+def characters(name, extra=(), extra_gap=7):
+    def body(ink, accent, soft):
+        out, y = "", 42
+        for row in ("ABCDEFGHIJKLM", "NOPQRSTUVWXYZ", "abcdefghijklm", "nopqrstuvwxyz"):
+            out += spaced(name, row, 46, y, ink, 9)
+            y += 56
+        out += spaced(name, "0123456789", 46, y, accent, 9)
+        y += 54
+        for row in ("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~", *extra):
+            out += spaced(name, row, 30, y, soft, extra_gap if row in extra else 4)
+            y += 48
+        return out
+    return body
 
 
 def lines(ink, accent, _):
@@ -115,29 +129,8 @@ def lines(ink, accent, _):
     return out
 
 
-def rows(*items):
-    def body(ink, accent, soft):
-        colors = {"ink": ink, "accent": accent, "soft": soft}
-        out = ""
-        for name, size, y, *parts in items:
-            x = 8
-            for color, string in parts:
-                path, x = text(name, string, size, x, y, colors[color])
-                out += path
-        return out
-    return body
-
-
-save("hero", 196, "Leet Type", hero, HERO_STYLE)
+save("hero", 216, "Leet Type", hero)
 save("lines", 385, "The letters A, Q and i, each next to the line of text that draws it", lines)
-save("sans", 236, "Leet Sans sample", rows(
-    ("Sans", 60, 56, ("ink", "The rain starts on lap three")),
-    ("Sans", 34, 118, ("ink", "Łódź, São Paulo, Kraków, İstanbul, Zürich, Plzeň")),
-    ("Sans", 26, 170, ("ink", "Change tires early and you lose four seconds. Change them")),
-    ("Sans", 26, 208, ("ink", "late and you lose the race. “Your call,” says Moss."))))
-save("mono", 330, "Leet Mono sample", rows(
-    ("Mono", 26, 28, ("accent", "const "), ("ink", "low = energy <= 25;  "), ("soft", "// 0O 1Il")),
-    ("Mono", 26, 62, ("ink", "frame.color = low ? "), ("accent", '"#ffa371"'), ("ink", " : "), ("accent", '"#f6f5ef"'), ("ink", ";")),
-    *[("Mono", 26, 116 + i * 31.2, ("ink", s)) for i, s in enumerate((
-        "╔══════╦════════╦══════════╗", "║ Name ║ Energy ║ Bar      ║", "╠══════╬════════╬══════════╣",
-        "║ Vex  ║     71 ║ ▓▓▓▓▓▓░░ ║", "╟──────╫────────╫──────────╢", "║ Pip  ║     18 ║ ▓░░░░░░░ ║", "╚══════╩════════╩══════════╝"))]))
+save("grid", 340, "Leet Grid characters", characters("Grid"))
+save("sans", 434, "Leet Sans characters", characters("Sans", ("ÀÅÆÇÉÊÍÑÖØÜŁŚŽ", "àåæçéêíñöøüłśž")))
+save("mono", 434, "Leet Mono characters", characters("Mono", ("ÀÅÆÇÉÊÍÑÖØÜŁŚŽ", "┌─┬─┐╔═╦═╗░▒▓█"), 0))

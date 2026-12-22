@@ -1,54 +1,45 @@
-<h1 align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Leet Type" src="assets/hero-light.svg" width="840">
-</picture>
-</h1>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img alt="Leet Type, with 0Oo 1Il in Leet Grid, Leet Sans and Leet Mono" src="./assets/hero-light.svg" width="760" />
+  </picture>
 
-<p align="center"><strong>Three open fonts drawn in plain text. Every letter is one line you can edit.</strong></p>
+  <p><strong>Three open fonts drawn in plain text. Every letter is one line you can edit.</strong></p>
 
-<p align="center">
-  <a href="https://github.com/theleetlabs/leet-type/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/theleetlabs/leet-type?style=flat-square&color=c2491d"></a>
-  <a href="https://github.com/theleetlabs/leet-type/actions/workflows/quality.yml"><img alt="Font quality checks" src="https://img.shields.io/github/actions/workflow/status/theleetlabs/leet-type/quality.yml?branch=main&style=flat-square&label=font%20checks"></a>
-  <a href="OFL.txt"><img alt="Font license: SIL OFL 1.1" src="https://img.shields.io/badge/fonts-SIL_OFL_1.1-26282a?style=flat-square"></a>
-</p>
+  <p>
+    <a href="#download">Download</a> &middot;
+    <a href="#web-usage">Web usage</a> &middot;
+    <a href="#leet-grid">Leet Grid</a> &middot;
+    <a href="#leet-sans">Leet Sans</a> &middot;
+    <a href="#leet-mono">Leet Mono</a> &middot;
+    <a href="#one-line-per-letter">How it's made</a>
+  </p>
 
-<p align="center">
-  <a href="#download">Download</a> &middot;
-  <a href="#leet-grid">Leet Grid</a> &middot;
-  <a href="#leet-sans">Leet Sans</a> &middot;
-  <a href="#leet-mono">Leet Mono</a> &middot;
-  <a href="#change-a-letter">Change a letter</a>
-</p>
+  <p>
+    <strong>0.4 preview</strong> &middot; Regular 400 &middot; Up to 519 characters &middot; <a href="LICENSE">SIL OFL 1.1</a> / <a href="MIT.txt">MIT</a>
+  </p>
+</div>
 
-## This is the source code for the letter A
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/lines-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/lines-light.svg">
-  <img alt="The letters A, Q and i in Leet Sans, each next to its line of source text. The crossbar of the A, the tail of the Q and the dot of the i are orange, and so is the part of the line that draws them." src="assets/lines-light.svg" width="840">
-</picture>
-
-Fonts are usually made in a font editor. These are made in a text file. Each line says where a pen goes, and the build script runs a pen along it. A pen 8.65 units wide gives you Leet Sans. A slightly thinner one, fitted to equal widths, gives you most of Leet Mono.
-
-All 62 letters and numbers in Leet Sans fit in [a 2.3 KB text file](src/type/paths.txt). You can read it, `grep` it and see exactly what changed in a pull request.
+---
 
 ## Download
 
-### [Download all three fonts](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetType-0.4.zip) (271 KB)
+Grab **[LeetType-0.4.zip](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetType-0.4.zip)** (271 KB) for all three fonts and an offline tester, or pick one:
 
-Or pick one:
+| Font | Size | Use |
+| :--- | ---: | :--- |
+| [Leet Grid 2.2 RC1](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetGrid-2.2-RC1.zip) | 22 KB | Game UI, wordmarks and short headings |
+| [Leet Sans 0.4](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetSans-0.4.zip) | 45 KB | Menus, buttons and short paragraphs |
+| [Leet Mono 0.4](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetMono-0.4.zip) | 51 KB | Code editors and terminals |
 
-| Font | Made for | Characters | Web font |
-|---|---|---:|---:|
-| **[Leet Grid](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetGrid-2.2-RC1.zip)** 2.2 RC1 | Game UI, titles | 95 | 6.6 KB |
-| **[Leet Sans](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetSans-0.4.zip)** 0.4 | Menus, short text | 359 | 15.8 KB |
-| **[Leet Mono](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetMono-0.4.zip)** 0.4 | Code, terminals | 519 | 17.8 KB |
+**Desktop install:** Unzip and open the TTF files in the `Desktop` folder. If you have an older preview of the same font, turn it off first.
 
-To install, unzip and open the TTF files in the `Desktop` folder. If you have an older preview of the same font, turn it off first.
+The fonts are free, including in commercial work. Keep `OFL.txt` with them if you pass them on.
 
-For a website, copy the `Web` folder and link its stylesheet:
+## Web usage
+
+Copy the `Web` folder from the zip to your site, then link its stylesheet:
 
 ```html
 <link rel="stylesheet" href="/Web/fonts.css">
@@ -58,35 +49,65 @@ For a website, copy the `Web` folder and link its stylesheet:
 <code class="leet-mono">energy &lt;= 25</code>
 ```
 
-The fonts are free, including in commercial work. Keep `OFL.txt` with them if you pass them on.
+The web files are small: 6.6 KB for Grid, 15.8 KB for Sans and 17.8 KB for Mono.
 
 ## Leet Grid
 
-<img alt="Three game screens set in Leet Grid: a racing display showing position, lap time and speed, a main menu, and a team list with energy bars" src="assets/game-ui.webp" width="840">
+<div align="center">
+  <img alt="Three game screens set in Leet Grid: a racing display showing position, lap time and speed, a main menu, and a team list with energy bars" src="./assets/game-ui.webp" width="760" />
+</div>
 
 Leet Grid is optimized for gaming UI. All the numbers are the same width, so a lap timer doesn't jiggle as it counts. Zero has a slash, so you won't read it as an O. It has 68 kerning pairs to keep titles tight.
 
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/grid-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/grid-light.svg" />
+    <img alt="All 95 characters of Leet Grid" src="./assets/grid-light.svg" width="720" />
+  </picture>
+</div>
+
 ## Leet Sans
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sans-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/sans-light.svg">
-  <img alt="Leet Sans at three sizes, including the city names Łódź, São Paulo, Kraków, İstanbul, Zürich and Plzeň" src="assets/sans-light.svg" width="840">
-</picture>
+Leet Sans is for menus, buttons and short paragraphs. It has 359 characters, including the accented letters for languages like Spanish, Polish, Czech and Turkish.
 
-Leet Sans is for menus, buttons and short paragraphs. It has the accented letters for languages like Spanish, Polish, Czech and Turkish.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/sans-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/sans-light.svg" />
+    <img alt="Letters, numbers, punctuation and some accented letters in Leet Sans" src="./assets/sans-light.svg" width="720" />
+  </picture>
+</div>
 
 ## Leet Mono
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/mono-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/mono-light.svg">
-  <img alt="Two lines of code and a table with energy bars, all typed in Leet Mono" src="assets/mono-light.svg" width="840">
-</picture>
+Leet Mono is for code editors and terminals. It has 519 characters. That includes all 160 box-drawing and block characters, which join up into tables when the line height is 1.2.
 
-Leet Mono is for code editors and terminals. That table is typed, not drawn. The font has all 160 box-drawing and block characters, and they join up when the line height is 1.2.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/mono-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/mono-light.svg" />
+    <img alt="Letters, numbers, punctuation, accented letters and box-drawing characters in Leet Mono" src="./assets/mono-light.svg" width="720" />
+  </picture>
+</div>
 
-## Change a letter
+## One line per letter
+
+Fonts are usually made in a font editor. These are made in a text file. This is the source code for three letters in Leet Sans:
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/lines-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/lines-light.svg" />
+    <img alt="The letters A, Q and i in Leet Sans, each next to its line of source text. The crossbar of the A, the tail of the Q and the dot of the i are orange, and so is the part of the line that draws them." src="./assets/lines-light.svg" width="760" />
+  </picture>
+</div>
+
+Each line says where a pen goes, and the build script runs a pen along it. A pen 8.65 units wide gives you Leet Sans. A slightly thinner one, fitted to equal widths, gives you most of Leet Mono.
+
+All 62 letters and numbers in Leet Sans fit in [a 2.3 KB text file](src/type/paths.txt). You can read it, `grep` it and see exactly what changed in a pull request.
+
+### Change a letter
 
 You need [uv](https://docs.astral.sh/uv/).
 
@@ -170,5 +191,7 @@ For the optional Chromium checks, install Playwright and its Chromium browser, t
 
 Copyright (c) 2026 Aditya Arakeri
 
-- **Fonts:** [SIL Open Font License 1.1](OFL.txt), with the Reserved Font Names "Leet Grid", "Leet Sans" and "Leet Mono". Modified versions need a different name and stay under the OFL.
-- **Build scripts, stylesheets and documentation:** [MIT](LICENSE).
+- **Fonts:** [SIL Open Font License 1.1](LICENSE), with the Reserved Font Names "Leet Grid", "Leet Sans" and "Leet Mono". Modified versions need a different name and stay under the OFL.
+- **Build scripts, stylesheets and documentation:** [MIT License](MIT.txt).
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
