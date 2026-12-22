@@ -7,6 +7,20 @@ Three typefaces from The Leet Labs.
   <img alt="Player 1 ready in Leet Grid, a line of patch notes in Leet Sans and a line of code in Leet Mono" src="assets/specimen-light.svg" width="840">
 </picture>
 
+## Download
+
+**[Download all three fonts](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetType-0.4.zip)** (271 KB)
+
+Or get one at a time:
+
+- [Leet Grid](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetGrid-2.2-RC1.zip) (22 KB)
+- [Leet Sans](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetSans-0.4.zip) (45 KB)
+- [Leet Mono](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetMono-0.4.zip) (51 KB)
+
+Each zip has a TTF to install, a WOFF2 and stylesheet for websites, and the licence.
+
+## The fonts
+
 | Font | Version | Made for | Characters | WOFF2 |
 |---|---|---|---:|---:|
 | Leet Grid | 2.2 RC1 | Game UI, wordmarks and short headings | 95 | 6,612 bytes |
@@ -19,7 +33,7 @@ To try them without installing anything, open [the offline tester](src/type/Leet
 
 ## Install
 
-The zips are in `dist`. LeetType-0.4.zip has all three families and the tester; the others hold one family each. Open the TTF files in Desktop to install. Disable older previews of the same name first. For a website, copy Web as a unit and link its CSS. Keep OFL.txt with redistributed fonts. For previewing without installation, open the HTML in the family bundle.
+[Download a zip](#download) and unzip it. The one with all three fonts also has the offline tester. Open the TTF files in Desktop to install. Disable older previews of the same name first. For a website, copy Web as a unit and link its CSS. Keep OFL.txt with redistributed fonts. For previewing without installation, open the HTML in the family bundle.
 
 ## Build
 
@@ -36,7 +50,7 @@ python package.py
 
 Grid has its own version. Its binaries in src/type are pinned for the tester. When updating Grid, refresh both copies and the filenames in the scripts before packaging. The 0.2 files in reference are build inputs only.
 
-The packaging script checks the embedded downloads, writes four ZIPs to dist and verifies their contents. Attach those four files to the same release. The source stays in the repository. See FALLBACKS.md for coverage and testing limitations.
+The packaging script checks the embedded downloads, writes four ZIPs to dist and verifies their contents. They are not stored in the repository. Attach them to the same release. The source stays in the repository. See FALLBACKS.md for coverage and testing limitations.
 
 ## Quality checks
 
