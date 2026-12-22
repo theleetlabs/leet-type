@@ -1,0 +1,14 @@
+@font-face {
+  font-family: "Leet Grid 2.2 RC1";
+  src: url("./LeetGrid-2.2-RC1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.leet-grid {
+  font: 400 1.5rem/1.25 "Leet Grid 2.2 RC1", system-ui, sans-serif;
+  font-kerning: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  text-transform: none;
+}

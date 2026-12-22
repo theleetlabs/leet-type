@@ -1,0 +1,26 @@
+{
+  "family": "Mono",
+  "version": "Version 0.400",
+  "mapped": 519,
+  "web_bytes": 15528,
+  "checks": {
+    ".ttf sanitizer": true,
+    ".woff2 sanitizer": true,
+    "Printable ASCII": true,
+    "Required repertoire": true,
+    "Matching Unicode maps": true,
+    "Matching metrics": true,
+    "Matching outlines": true,
+    "Shaping without missing glyphs": true,
+    "Visible ASCII ink": true,
+    "Positive ASCII advances": true,
+    "Fixed ASCII width": true,
+    "Box and block coverage": true
+  },
+  "passed": 12,
+  "score": 100.0,
+  "sha256": {
+    "LeetMono-Regular.ttf": "807a21ff23396195d5986d7b7985ca813c31ee9ad502299859905f21fa543a17",
+    "LeetMono-Regular.woff2": "f6a3e73545d9a7fbf7e86e280920f21379b83567e237ce3df3dbd47d2483e6a6"
+  }
+}
