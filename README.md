@@ -54,7 +54,7 @@ The web files are small: 6.6 KB for Grid, 15.8 KB for Sans and 17.8 KB for Mono.
 ## Leet Grid
 
 <div align="center">
-  <img alt="Three game screens set in Leet Grid: a racing display showing position, lap time and speed, a main menu, and a team list with energy bars" src="./assets/game-ui.webp" width="760" />
+  <img alt="A racing game with its display set in Leet Grid. It shows position 3 of 8, lap 2 of 3, a lap time of 0:58.31, a speed of 187 km/h and a short leaderboard. The banner over the track and the trackside boards use the font too." src="./assets/leet-grid-racing.webp" width="760" />
 </div>
 
 Leet Grid is optimized for gaming UI. All the numbers are the same width, so a lap timer doesn't jiggle as it counts. Zero has a slash, so you won't read it as an O. It has 68 kerning pairs to keep titles tight.
@@ -69,6 +69,10 @@ Leet Grid is optimized for gaming UI. All the numbers are the same width, so a l
 
 ## Leet Sans
 
+<div align="center">
+  <img alt="A poem called Low tide on a pale blue page, set in Leet Sans. The last letter of the title runs on into a wave that crosses the page in front of a yellow sun." src="./assets/leet-sans-poem.webp" width="760" />
+</div>
+
 Leet Sans is for menus, buttons and short paragraphs. It has 359 characters, including the accented letters for languages like Spanish, Polish, Czech and Turkish.
 
 <div align="center">
@@ -80,6 +84,10 @@ Leet Sans is for menus, buttons and short paragraphs. It has 359 characters, inc
 </div>
 
 ## Leet Mono
+
+<div align="center">
+  <img alt="Rust code in a light green code editor, set in Leet Mono. Below the code, a terminal shows a table drawn with box-drawing characters." src="./assets/leet-mono-editor.webp" width="760" />
+</div>
 
 Leet Mono is for code editors and terminals. It has 519 characters. That includes all 160 box-drawing and block characters, which join up into tables when the line height is 1.2.
 
@@ -163,7 +171,7 @@ Grid has its own version. Its binaries in src/type are pinned for the tester. Wh
 
 The packaging script checks the embedded downloads, writes four ZIPs to dist and verifies their contents. They are not stored in the repository. Attach them to the same release. The source stays in the repository. See FALLBACKS.md for coverage and testing limitations.
 
-To redraw the images on this page, run `python assets/draw.py`. The game screens come from our website.
+To redraw the banner, character sets and letter diagram on this page, run `python assets/draw.py`.
 
 </details>
 
