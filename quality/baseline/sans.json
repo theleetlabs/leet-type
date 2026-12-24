@@ -2,7 +2,7 @@
   "family": "Sans",
   "version": "Version 0.400",
   "mapped": 359,
-  "web_bytes": 13544,
+  "web_bytes": 15800,
   "checks": {
     ".ttf sanitizer": true,
     ".woff2 sanitizer": true,
@@ -19,7 +19,7 @@
   "passed": 11,
   "score": 100.0,
   "sha256": {
-    "LeetSans-Regular.ttf": "276bf65850810607e846c6319856f0354709823d737248fc358b10c08a733523",
-    "LeetSans-Regular.woff2": "1d25f3cbe07035f52de822c5b3d0fb286d567e4f22e55d93c95dc4770ad483e4"
+    "LeetSans-Regular.ttf": "f9a172b6e656851bbf2286712df2c29ad22ed6fd30f35d06a140128f106c41d4",
+    "LeetSans-Regular.woff2": "b75687a9f8c30e7209005712385445cceb91f6246329986ed62850ad6ce1c39e"
   }
 }

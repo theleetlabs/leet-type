@@ -5,7 +5,7 @@ os.chdir(Path(__file__).parent)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  p=b.new_page(viewport={'width':940,'height':990})
- p.goto(Path('Leet-Type-0.4.html').resolve().as_uri())
+ p.goto(Path('Leet-Type-0.6.html').resolve().as_uri())
  def ready():p.evaluate('async()=>{await document.fonts.ready}')
  ready()
  # The sample stays local.
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
   a.click();assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
  for a in p.locator('a').all():
   with p.expect_download() as d:a.click()
-  assert Path(d.value.suggested_filename).read_bytes()==d.value.path().read_bytes()
+  assert next(Path('../src').rglob(d.value.suggested_filename)).read_bytes()==d.value.path().read_bytes()
  p.route('http://localhost/**',lambda r:r.fulfill(status=404) if r.request.url.endswith('woff2') else r.fulfill(content_type='text/html',body='<style>'+Path('leet-type.css').read_text()+'</style><article class=Sans style="font-family:Leet Sans,system-ui">RaidFrame</article>'))
  p.goto('http://localhost/');assert not any(f['isCustomFont'] for f in fonts())
  b.close()

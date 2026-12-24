@@ -1,0 +1,25 @@
+name: Source only
+# Runs the version of this file on main, so a pull request can't switch it off.
+# It only lists file names. Never check out or run pull request code here.
+on: pull_request_target
+permissions:
+  pull-requests: read
+jobs:
+  no-font-files:
+    # Pull requests from forks. Branches in this repository are the maintainer's.
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject built font files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename')
+          built=$(grep -Ei '\.(ttf|otf|woff2?|zip)$|^tester/Leet-Type-.*\.html$|^src/grid/LeetGrid-.*\.html$' <<< "$files" || true)
+          if [ -n "$built" ]; then
+            echo "Please remove these built files. The maintainer builds the fonts from source:"
+            echo "$built"
+            exit 1
+          fi

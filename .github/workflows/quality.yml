@@ -10,13 +10,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r src/type/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      # The font files in the repository
       - run: python quality/check.py --all --compare previous
-      - run: python src/grid/test.py && python src/type/test.py
+      - run: python src/grid/test.py && python src/sans/test.py && python src/mono/test.py
       - run: python package.py
-      - run: git diff --exit-code -- quality/reports
+      - run: git status --porcelain -- quality/reports | (! grep .)
+      # The source, which a pull request may change without touching the font files
+      - name: Build Sans, Mono and the tester from source
+        run: |
+          python src/sans/build.py
+          python src/mono/build.py
+          python tester/build.py
+          python src/sans/test.py
+          python src/mono/test.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: font-checks
-          path: quality/reports
+          path: |
+            quality/reports
+            tester/Leet-Type-0.6.html

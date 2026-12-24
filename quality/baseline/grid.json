@@ -2,7 +2,7 @@
   "family": "Grid",
   "version": "Version 2.200; RC1",
   "mapped": 95,
-  "web_bytes": 4288,
+  "web_bytes": 6612,
   "checks": {
     ".ttf sanitizer": true,
     ".woff2 sanitizer": true,
@@ -19,7 +19,7 @@
   "passed": 11,
   "score": 100.0,
   "sha256": {
-    "LeetGrid-2.2-RC1.ttf": "8654764df2f411709fdca559119ea57efd70eb30e747d8cbc318487cd8bd4573",
-    "LeetGrid-2.2-RC1.woff2": "615102383dc1aa8d5e2ebce57fe0446c58a6ccdc44991bcdb81af4769a44d066"
+    "LeetGrid-2.2-RC1.ttf": "61229d654b57f017403d31688addd204345b3e300eb791b13a651c924296be38",
+    "LeetGrid-2.2-RC1.woff2": "77d154f9e0a7e8635f526438ac91dcacf433372ee5bb484c78f2770a6a2c3a7a"
   }
 }
