@@ -26,6 +26,6 @@ with sync_playwright() as pw:
  for a in p.locator('a').all():
   with p.expect_download() as d:a.click()
   assert next(Path('../src').rglob(d.value.suggested_filename)).read_bytes()==d.value.path().read_bytes()
- p.route('http://localhost/**',lambda r:r.fulfill(status=404) if r.request.url.endswith('woff2') else r.fulfill(content_type='text/html',body='<style>'+Path('leet-type.css').read_text()+'</style><article class=Sans style="font-family:Leet Sans,system-ui">RaidFrame</article>'))
+ p.route('http://localhost/**',lambda r:r.fulfill(status=404) if r.request.url.endswith('woff2') else r.fulfill(content_type='text/html',body='<style>'+Path('leet-type.css').read_text()+'</style><article class=Sans style="font-family:Leet Sans,system-ui">Night Circuit</article>'))
  p.goto('http://localhost/');assert not any(f['isCustomFont'] for f in fonts())
  b.close()

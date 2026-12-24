@@ -10,4 +10,4 @@ Run python quality/check.py --font mono for one family. The previous comparison 
 
 ## Unverified
 
-Record platform, application, size, display scale and screenshot for each visual review. Check Grid at 32–64 px, Sans and Mono at 12–18 px in light and dark themes. Compare 0Oo, 1Il|, rn/m, brackets, accents and mixed Japanese and Chinese fallback. Check terminal columns and real RaidFrame and BlankSlate screens on macOS, Windows and Linux. Track blind preference separately with sample size. None of these human judgments contributes to this pass rate.
+Record platform, application, size, display scale and screenshot for each visual review. Check Grid at 32–64 px, Sans and Mono at 12–18 px in light and dark themes. Compare 0Oo, 1Il|, rn/m, brackets, accents and mixed Japanese and Chinese fallback. Check terminal columns and real app screens on macOS, Windows and Linux. Track blind preference separately with sample size. None of these human judgments contributes to this pass rate.

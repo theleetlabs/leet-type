@@ -26,7 +26,7 @@ def shape(text,kern):
  assert len(b.glyph_infos)==len(text) and all(i.codepoint for i in b.glyph_infos)
  return sum(p.x_advance for p in b.glyph_positions)
 shape(''.join(map(chr,range(32,127))),True)
-for word in ['AV','The Leet Labs','theleetlabs','RaidFrame','BlankSlate']:
+for word in ['AV','The Leet Labs','theleetlabs','Fresh Race','Black Plate']:
  assert shape(word,True)<shape(word,False)
 print('95 characters, outlines, bounds, metrics and shaping passed')
 ofl=Path('OFL.txt').read_text().strip()

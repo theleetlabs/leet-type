@@ -2,7 +2,7 @@
 
 A geometric display font from The Leet Labs for wordmarks, hardware labels and short headings.
 
-![Leet Grid rendered with the words theleetlabs, RaidFrame and BlankSlate](preview.png)
+![Leet Grid rendered with the words theleetlabs, Night Circuit and Player One](preview.png)
 
 **2.2 RC1** · Regular 400 · 95 printable ASCII characters · 68 kerning pairs · [SIL OFL 1.1](OFL.txt)
 
