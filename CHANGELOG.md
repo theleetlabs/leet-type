@@ -1,5 +1,14 @@
 # Changelog
 
+## Leet Mono 0.6 preview (2026-12-24)
+
+- New Thin and Bold weights.
+- 293 more characters: all 256 Braille patterns, and symbols for status, arrows and shapes. Nothing was removed.
+- Regular has a thinner stroke than in 0.4, so text looks lighter.
+- Redrawn a, f, i, l, m, w, I, 0, 1, punctuation and quotes, with smaller changes to e, h, n, r, s and t.
+- Box-drawing lines get thinner and thicker with the weight.
+- Mono now has its own letter file, so changing a letter in Sans no longer changes Mono. Leet Sans is still 0.4.
+
 ## Leet Sans and Leet Mono 0.4 preview (2026-12-21)
 
 - First public versions of both fonts.

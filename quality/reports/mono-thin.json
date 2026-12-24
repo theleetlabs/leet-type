@@ -1,8 +1,8 @@
 {
   "family": "Mono",
-  "version": "Version 0.400",
-  "mapped": 519,
-  "web_bytes": 17808,
+  "version": "Version 0.600",
+  "mapped": 812,
+  "web_bytes": 20912,
   "checks": {
     ".ttf sanitizer": true,
     ".woff2 sanitizer": true,
@@ -20,7 +20,7 @@
   "passed": 12,
   "score": 100.0,
   "sha256": {
-    "LeetMono-Regular.ttf": "7127a867feb8ff7d9b43d0de40727893621c5a4bdc2acf80967f1f6f855bd696",
-    "LeetMono-Regular.woff2": "b33e7605391db1e52b9039febd7dcc71efea2ceecc760f24d58f36f0af3fdba1"
+    "LeetMono-Thin.ttf": "b89f9be5a5deeddbacb1bce612642622df066c043c06edd3a3750910c13f3f25",
+    "LeetMono-Thin.woff2": "1f75efa803bf04e51796b60d207ba9a8455573937b95c187d3c2f4b223b488d8"
   }
 }

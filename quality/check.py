@@ -6,13 +6,17 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 root = Path(__file__).resolve().parent
-source = root.parent / "src/type"
+source = root.parent / "src"
+FILES = {
+    "Grid": ["grid/LeetGrid-2.2-RC1"],
+    "Sans": ["sans/LeetSans-Regular"],
+    "Mono": ["mono/LeetMono-Thin", "mono/LeetMono-Regular", "mono/LeetMono-Bold"],
+}
 required = json.loads((root / "required.json").read_text())
 
 
-def audit(name):
-    desktop = next(source.glob(f"Leet{name}-*.ttf"))
-    web = desktop.with_suffix(".woff2")
+def audit(name, stem):
+    desktop, web = (source / (stem + ext) for ext in (".ttf", ".woff2"))
     f, w = TTFont(desktop), TTFont(web)
     cmap = f.getBestCmap()
     ascii_chars = range(32, 127)
@@ -41,7 +45,8 @@ def audit(name):
         checks["Fixed ASCII width"] = widths == {600}
         checks["Box and block coverage"] = set(range(0x2500,0x25a0)) <= cmap.keys()
     elif name == "Grid":
-        checks["Pinned Grid files"] = all(p.read_bytes() == (source.parent/"grid"/p.name).read_bytes() for p in (desktop,web))
+        sums = dict(line.split()[::-1] for line in (source/"grid/SHA256SUMS").read_text().splitlines())
+        checks["Pinned Grid files"] = all(hashlib.sha256(p.read_bytes()).hexdigest() == sums[p.name] for p in (desktop,web))
     else:
         checks["Proportional spacing"] = len(widths) > 1
     return dict(family=name, version=f["name"].getDebugName(5), mapped=len(cmap),
@@ -58,15 +63,17 @@ if __name__ == "__main__":
     parser.add_argument("--compare", choices=["previous"])
     args = parser.parse_args()
     bad = False
-    for name in ([args.font.title()] if args.font else ["Grid","Mono","Sans"]):
-        result = audit(name)
-        path = root/"reports"/(name.lower()+".json")
-        if args.compare:
-            old = json.loads((root/"baseline"/path.name).read_text())
-            lost = [k for k,v in old["checks"].items() if v and not result["checks"].get(k)]
-            print(name, "lost checks", lost, "mapped delta", result["mapped"]-old["mapped"])
-            bad |= bool(lost)
-        path.write_text(json.dumps(result, indent=2)+"\n")
-        print(name, result["passed"], "/", len(result["checks"]), result["web_bytes"])
-        bad |= not all(result["checks"].values())
+    for name in ([args.font.title()] if args.font else list(FILES)):
+        for stem in FILES[name]:
+            result = audit(name, stem)
+            # One report per weight. Each weight is compared with the family's baseline.
+            label = name.lower() + ("-" + stem.split("-")[1].lower() if len(FILES[name]) > 1 else "")
+            if args.compare:
+                old = json.loads((root/"baseline"/(name.lower()+".json")).read_text())
+                lost = [k for k,v in old["checks"].items() if v and not result["checks"].get(k)]
+                print(label, "lost checks", lost, "mapped delta", result["mapped"]-old["mapped"])
+                bad |= bool(lost)
+            (root/"reports"/(label+".json")).write_text(json.dumps(result, indent=2)+"\n")
+            print(label, result["passed"], "/", len(result["checks"]), result["web_bytes"])
+            bad |= not all(result["checks"].values())
     sys.exit(int(bad))

@@ -1,8 +1,7 @@
 from fontTools.ttLib import TTFont
 from pathlib import Path; import os; os.chdir(Path(__file__).resolve().parent)
-from pathlib import Path
 import subprocess,sys,uharfbuzz as hb
-for fam in ('Mono','Sans'):
+for fam in ('Sans',):
  base='Leet'+fam+'-Regular.'
  for ext in ('woff2','ttf'):subprocess.run([sys.executable,'-m','ots',base+ext],check=True)
  f,w=[TTFont(base+ext) for ext in ('ttf','woff2')]
@@ -12,12 +11,7 @@ for fam in ('Mono','Sans'):
  font=hb.Font(hb.Face(Path(base+'ttf').read_bytes()))
  b=hb.Buffer();b.add_str(''.join(map(chr,sorted(f.getBestCmap()))));b.guess_segment_properties();hb.shape(font,b)
  assert all(i.codepoint for i in b.glyph_infos)
- if fam=='Mono':
-  assert {p.x_advance for p in b.glyph_positions}<={600,0}
-  for code in [9472,9474]:
-   g=f['glyf'][f.getBestCmap()[code]]
-   assert (g.xMin,g.xMax)==(0,600) if code==9472 else (g.yMin,g.yMax)==(-250,950)
- else:assert 'GPOS' in f
+ assert 'GPOS' in f
  print(fam,len(b.glyph_infos))
  for n in f.getGlyphOrder():
   g=f['glyf'][n]
@@ -25,9 +19,6 @@ for fam in ('Mono','Sans'):
  import unicodedata as ud
  cmap=f.getBestCmap()
  assert set(range(160,384))<=set(cmap)
- if fam=='Mono':
-  assert set(range(0x2500,0x25a0))<=set(cmap)
-  for i,n in cmap.items():assert f['hmtx'][n][0]==(0 if ud.combining(chr(i)) or i==173 else 600)
  def run(text):
   b=hb.Buffer();b.add_str(text);b.guess_segment_properties();hb.shape(font,b)
   return [(g.codepoint,pos.x_advance) for g,pos in zip(b.glyph_infos,b.glyph_positions)]

@@ -4,7 +4,7 @@ Use the Web/fonts.css file in the corresponding release. Apply .leet-sans to ord
 
 ## What the fonts contain
 
-Mono and Sans 0.4 include printable ASCII, U+00A0–00FF and U+0100–017F, selected combining marks, currency signs, math symbols and arrows. Mono adds U+2500–259F. Grid 2.2 RC1 stays ASCII-only. coverage.json maps family names to decimal Unicode scalar values. A mapped character is not a guarantee of language coverage or visual quality. Soft hyphen is discretionary. Supported base-plus-mark combinations use OpenType composition. Arbitrary mark stacking is unsupported.
+Mono 0.6 and Sans 0.4 include printable ASCII, U+00A0–00FF and U+0100–017F, selected combining marks, currency signs, math symbols and arrows. Mono adds U+2500–259F, U+2800–28FF and a set of status symbols, the same in all three weights. Grid 2.2 RC1 stays ASCII-only. coverage.json maps family names to decimal Unicode scalar values. A mapped character is not a guarantee of language coverage or visual quality. Soft hyphen is discretionary. Supported base-plus-mark combinations use OpenType composition. Arbitrary mark stacking is unsupported.
 
 For labels, use a normalized copy for coverage checks. Do not rewrite source code, filenames or identifiers. If a normalized label includes a missing scalar or an uncomposed combining mark, switch the entire label to system UI. For example, with coverage.json loaded into coverage:
 

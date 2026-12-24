@@ -1,7 +1,7 @@
 """Draw the README images from the same source lines the fonts are built from.
 
 Run from the repository root, after building the fonts:
-uv run --with-requirements src/type/requirements.txt python assets/draw.py
+uv run --with-requirements requirements.txt python assets/draw.py
 """
 from pathlib import Path
 
@@ -13,17 +13,19 @@ from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 
 HERE = Path(__file__).resolve().parent
-TYPE = HERE.parent / "src/type"
-LINES = {l[0]: l[2:] for l in (TYPE / "paths.txt").read_text().splitlines() if l}
-SX, SY, PEN = 9.65, 10, 8.65  # Leet Sans, from src/type/build.py
+SRC = HERE.parent / "src"
+LINES = {l[0]: l[2:] for l in (SRC / "sans/paths.txt").read_text().splitlines() if l}
+SX, SY, PEN = 9.65, 10, 8.65  # Leet Sans, from src/sans/build.py
 THEMES = {"light": ("#17191b", "#a33700", "#57606a"), "dark": ("#f3f2ed", "#ffa172", "#9a9da3")}
 num = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
 FONTS = {}
 
 
 def font(name):
+    """Grid, Sans or Mono, or another weight such as Mono-Bold."""
     if name not in FONTS:
-        file = next(TYPE.glob(f"Leet{name}-*.ttf"))
+        family, _, weight = name.partition("-")
+        file = next((SRC / family.lower()).glob(f"Leet{family}-{weight or ('*' if family == 'Grid' else 'Regular')}.ttf"))
         f = TTFont(file)
         FONTS[name] = f, f.getGlyphSet(), f.getGlyphOrder(), hb.Font(hb.Face(file.read_bytes()))
     return FONTS[name]
@@ -133,4 +135,16 @@ save("hero", 216, "Leet Type", hero)
 save("lines", 385, "The letters A, Q and i, each next to the line of text that draws it", lines)
 save("grid", 340, "Leet Grid characters", characters("Grid"))
 save("sans", 434, "Leet Sans characters", characters("Sans", ("ÀÅÆÇÉÊÍÑÖØÜŁŚŽ", "àåæçéêíñöøüłśž")))
-save("mono", 434, "Leet Mono characters", characters("Mono", ("ÀÅÆÇÉÊÍÑÖØÜŁŚŽ", "┌─┬─┐╔═╦═╗░▒▓█"), 0))
+save("mono", 482, "Leet Mono characters", characters("Mono", ("ÀÅÆÇÉÊÍÑÖØÜŁŚŽ", "┌─┬─┐╔═╦═╗░▒▓█", "● ○ ✓ ✗ ▶ ◆ ↗ ↵ ⠋ ⠙ ⠹ ⠸"), 0))
+
+
+def weights(ink, accent, soft):
+    out = ""
+    for row, weight in enumerate(("Thin", "Regular", "Bold")):
+        y = 48 + row * 52
+        out += text("Mono", weight, 18, 72, y, accent)[0]
+        out += text(f"Mono-{weight}", "if (lap <= 3) { go(); }", 32, 204, y, ink)[0]
+    return out
+
+
+save("weights", 180, "Leet Mono in Thin, Regular and Bold", weights)

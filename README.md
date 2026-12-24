@@ -17,7 +17,7 @@
   </p>
 
   <p>
-    <strong>0.4 preview</strong> &middot; Regular 400 &middot; Up to 519 characters &middot; <a href="LICENSE">SIL OFL 1.1</a> / <a href="MIT.txt">MIT</a>
+    <strong>0.6 preview</strong> &middot; Mono in Thin, Regular and Bold &middot; Up to 812 characters &middot; <a href="LICENSE">SIL OFL 1.1</a> / <a href="MIT.txt">MIT</a>
   </p>
 </div>
 
@@ -25,13 +25,13 @@
 
 ## Download
 
-Grab **[LeetType-0.4.zip](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetType-0.4.zip)** (271 KB) for all three fonts and an offline tester, or pick one:
+Grab **[LeetType-0.6.zip](https://github.com/theleetlabs/leet-type/releases/download/v0.6/LeetType-0.6.zip)** (573 KB) for all three fonts and an offline tester, or pick one:
 
 | Font | Size | Use |
 | :--- | ---: | :--- |
-| [Leet Grid 2.2 RC1](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetGrid-2.2-RC1.zip) | 22 KB | Game UI, wordmarks and short headings |
-| [Leet Sans 0.4](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetSans-0.4.zip) | 45 KB | Menus, buttons and short paragraphs |
-| [Leet Mono 0.4](https://github.com/theleetlabs/leet-type/releases/download/v0.4/LeetMono-0.4.zip) | 51 KB | Code editors and terminals |
+| [Leet Grid 2.2 RC1](https://github.com/theleetlabs/leet-type/releases/download/v0.6/LeetGrid-2.2-RC1.zip) | 22 KB | Game UI, wordmarks and short headings |
+| [Leet Sans 0.4](https://github.com/theleetlabs/leet-type/releases/download/v0.6/LeetSans-0.4.zip) | 45 KB | Menus, buttons and short paragraphs |
+| [Leet Mono 0.6](https://github.com/theleetlabs/leet-type/releases/download/v0.6/LeetMono-0.6.zip) | 168 KB | Code editors and terminals |
 
 **Desktop install:** Unzip and open the TTF files in the `Desktop` folder. If you have an older preview of the same font, turn it off first.
 
@@ -49,7 +49,7 @@ Copy the `Web` folder from the zip to your site, then link its stylesheet:
 <code class="leet-mono">energy &lt;= 25</code>
 ```
 
-The web files are small: 6.6 KB for Grid, 15.8 KB for Sans and 17.8 KB for Mono.
+The web files are small: 6.6 KB for Grid, 15.8 KB for Sans and about 21 KB for each weight of Mono.
 
 ## Leet Grid
 
@@ -89,13 +89,21 @@ Leet Sans is for menus, buttons and short paragraphs. It has 359 characters, inc
   <img alt="Rust code in a light green code editor, set in Leet Mono. Below the code, a terminal shows a table drawn with box-drawing characters." src="./assets/leet-mono-editor.webp" width="760" />
 </div>
 
-Leet Mono is for code editors and terminals. It has 519 characters. That includes all 160 box-drawing and block characters, which join up into tables when the line height is 1.2.
+Leet Mono is for code editors and terminals. It comes in Thin, Regular and Bold, and each weight has 812 characters. That includes all 160 box-drawing and block characters, which join up into tables when the line height is 1.2. It also has the symbols terminal apps use for status and spinners, like ● ✓ ✗ and all 256 Braille patterns.
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/weights-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/weights-light.svg" />
+    <img alt="A line of code in Leet Mono Thin, Regular and Bold" src="./assets/weights-light.svg" width="720" />
+  </picture>
+</div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/mono-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/mono-light.svg" />
-    <img alt="Letters, numbers, punctuation, accented letters and box-drawing characters in Leet Mono" src="./assets/mono-light.svg" width="720" />
+    <img alt="Letters, numbers, punctuation, accented letters, box-drawing characters and status symbols in Leet Mono" src="./assets/mono-light.svg" width="720" />
   </picture>
 </div>
 
@@ -111,9 +119,9 @@ Fonts are usually made in a font editor. These are made in a text file. This is 
   </picture>
 </div>
 
-Each line says where a pen goes, and the build script runs a pen along it. A pen 8.65 units wide gives you Leet Sans. A slightly thinner one, fitted to equal widths, gives you most of Leet Mono.
+Each line says where a pen goes, and the build script runs a pen along it. A pen 8.65 units wide gives you Leet Sans. Leet Mono has its own letter file and fits every letter to the same width. Its three weights mostly come from the same lines, drawn with a thinner or thicker pen.
 
-All 62 letters and numbers in Leet Sans fit in [a 2.3 KB text file](src/type/paths.txt). You can read it, `grep` it and see exactly what changed in a pull request.
+All 62 letters and numbers in Leet Sans fit in [a 2.3 KB text file](src/sans/paths.txt). You can read it, `grep` it and see exactly what changed in a pull request.
 
 ### Change a letter
 
@@ -124,7 +132,7 @@ git clone https://github.com/theleetlabs/leet-type
 cd leet-type
 ```
 
-Open `src/type/paths.txt` and take the crossbar off the A:
+Open `src/sans/paths.txt` and take the crossbar off the A:
 
 ```diff
 -A M0 72L24 4H27L51 72 M8 49H43
@@ -134,10 +142,13 @@ Open `src/type/paths.txt` and take the crossbar off the A:
 Then build it:
 
 ```sh
-uv run --with-requirements src/type/requirements.txt python src/type/build.py
+uv run --with-requirements requirements.txt python src/sans/build.py
+uv run --with-requirements requirements.txt python tester/build.py
 ```
 
-Open `src/type/Leet-Type-0.4.html` in your browser and type a capital A. The new letter is in Sans, in Mono and in accented letters like Á.
+Open `tester/Leet-Type-0.6.html` in your browser and type a capital A. The new letter is in Sans, and in accented letters like Á.
+
+For Leet Mono, edit `src/mono/paths.txt` and run `src/mono/build.py` instead. A few letters have their own Thin or Bold version in [`src/mono/optical.py`](src/mono/optical.py).
 
 Leet Grid works a little differently. Its lines in [`src/grid/build.py`](src/grid/build.py) trace the outside of each letter instead of the middle.
 
@@ -145,11 +156,11 @@ If you share your version, give it a different name. The license keeps "Leet Gri
 
 ## When to pick something else
 
-- **You need bold or italic.** Each font has one weight, Regular 400.
+- **You need italics, or bold in Grid or Sans.** Only Mono has more than one weight, and none of the fonts have italics.
 - **You need Greek, Cyrillic, Arabic or Asian scripts.** These fonts only cover Latin letters, and Leet Grid only has basic ones without accents. Vietnamese isn't fully covered. [FALLBACKS.md](FALLBACKS.md) shows how to switch to another font cleanly.
 - **You need something finished.** Sans and Mono are early previews, and Grid is a release candidate.
 
-If something looks wrong, [open an issue](https://github.com/theleetlabs/leet-type/issues) with the text, size, app and a screenshot.
+If something looks wrong, [open an issue](https://github.com/theleetlabs/leet-type/issues) with the text, size, app and a screenshot. Small fixes are welcome too. See [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## Build and test
 
@@ -159,15 +170,18 @@ If something looks wrong, [open an issue](https://github.com/theleetlabs/leet-ty
 Use Python 3.12 and a virtual environment from the repository root.
 
 ```sh
-python -m pip install -r src/type/requirements.txt
+python -m pip install -r requirements.txt
 python src/grid/build.py
 python src/grid/test.py
-python src/type/build.py
-python src/type/test.py
+python src/sans/build.py
+python src/sans/test.py
+python src/mono/build.py
+python src/mono/test.py
+python tester/build.py
 python package.py
 ```
 
-Grid has its own version. Its binaries in src/type are pinned for the tester. When updating Grid, refresh both copies and the filenames in the scripts before packaging. The 0.2 files in reference are build inputs only.
+Each font has its own folder in src and its own version. The tester and the zips read the font files from there. When you change a version, update it in the build script and in package.py. The 0.2 files in the reference folders are build inputs only.
 
 The packaging script checks the embedded downloads, writes four ZIPs to dist and verifies their contents. They are not stored in the repository. Attach them to the same release. The source stays in the repository. See FALLBACKS.md for coverage and testing limitations.
 
@@ -178,10 +192,10 @@ To redraw the banner, character sets and letter diagram on this page, run `pytho
 <details>
 <summary>Run the quality checks</summary>
 
-The current files pass all of the automated checks: [Grid](quality/reports/grid.json), [Mono](quality/reports/mono.json) and [Sans](quality/reports/sans.json). Those checks can't judge how the fonts look. See [how we measure](quality/METHODOLOGY.md).
+The current files pass all of the automated checks: [Grid](quality/reports/grid.json), Mono ([Thin](quality/reports/mono-thin.json), [Regular](quality/reports/mono-regular.json), [Bold](quality/reports/mono-bold.json)) and [Sans](quality/reports/sans.json). Those checks can't judge how the fonts look. See [how we measure](quality/METHODOLOGY.md).
 
 ```sh
-uv run --with-requirements src/type/requirements.txt python quality/check.py --all --compare previous
+uv run --with-requirements requirements.txt python quality/check.py --all --compare previous
 ```
 
 </details>
@@ -189,9 +203,9 @@ uv run --with-requirements src/type/requirements.txt python quality/check.py --a
 <details>
 <summary>Languages and browser tests</summary>
 
-Read [FALLBACKS.md](FALLBACKS.md) and open src/type/Leet-Type-0.4.html locally. Coverage is generated from the binaries. Use the package CSS for language rules. The reference subfolder contains 0.2 glyph sources required by the build.
+Read [FALLBACKS.md](FALLBACKS.md) and open tester/Leet-Type-0.6.html locally. Coverage is generated from the binaries. Use the package CSS for language rules. The reference folders contain 0.2 glyph sources required by the build.
 
-For the optional Chromium checks, install Playwright and its Chromium browser, then run python src/type/browser_test.py. The test host needs a Japanese fallback font. CHROMIUM may point to a specific browser executable.
+For the optional Chromium checks, install Playwright and its Chromium browser, then run python tester/browser_test.py. The test host needs a Japanese fallback font. CHROMIUM may point to a specific browser executable.
 
 </details>
 
