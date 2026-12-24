@@ -185,7 +185,7 @@ Each font has its own folder in src and its own version. The tester and the zips
 
 The packaging script checks the embedded downloads, writes four ZIPs to dist and verifies their contents. They are not stored in the repository. Attach them to the same release. The source stays in the repository. See FALLBACKS.md for coverage and testing limitations.
 
-To redraw the banner, character sets and letter diagram on this page, run `python assets/draw.py`.
+To redraw the banner, character sets and letter diagram on this page, run `python assets/draw.py`. For the picture of Leet Mono in an editor, run `uv run --with playwright --with pillow python assets/editor.py`.
 
 </details>
 
