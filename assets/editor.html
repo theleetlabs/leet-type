@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Leet Mono in an editor</title>
+<!-- Source of leet-mono-editor.webp. assets/editor.py fills in the table and takes the picture. -->
+<style>
+@font-face { font-family: "Leet Mono"; src: url("../src/mono/LeetMono-Regular.woff2") format("woff2"); font-weight: 400 }
+* { box-sizing: border-box; margin: 0 }
+body { width: 1280px; height: 720px; background: #c9e8dc; color: #20302d; font: 400 13.3333px/20.5px "Leet Mono" }
+pre { font: inherit }
+main { position: absolute; inset: 36px 64px; display: flex; overflow: hidden; border-radius: 12px; background: #fdfffe }
+.shadow { position: absolute; inset: 36px 64px; border-radius: 12px; box-shadow: 0 24px 50px -16px #1a6b4f66, 0 2px 8px #1a6b4f1f }
+nav { width: 201.5px; padding-top: 21.5px; background: #f3faf7; color: #7b918b; line-height: 25.3px }
+nav div { padding-left: 22.5px; white-space: pre }
+nav .top { color: #20302d; margin-bottom: 12px }
+nav .on { color: #20302d; background: #dff1ea }
+section { flex: 1 }
+.code { padding-top: 18.5px; height: 476.5px; border-bottom: 1px solid #dcebe5 }
+.code div { height: 20.5px; white-space: pre }
+.code div.on { background: #edf8f3 }
+.code i { display: inline-block; width: 38.5px; margin-right: 21px; text-align: right; font-style: normal; color: #b3c6c0 }
+.code .on i { color: #08a077 }
+.on u { display: inline-block; width: 1.5px; height: 17px; margin: 1.5px 0 -4px; background: #08a077 }
+.term { padding: 14.5px 0 0 59.5px }
+.term pre { margin-top: 8px; line-height: 16px }
+b { font-weight: 400; color: #08805f }
+em { font-style: normal; color: #2f62c9 }
+s { text-decoration: none; color: #b8521a }
+q { quotes: none; color: #7b918b }
+kbd { font: inherit; color: #08a077 }
+</style>
+<div class="shadow"></div>
+<main>
+<nav>
+<div class="top">leet-type</div>
+<div>src/mono</div>
+<div>  additions.py</div>
+<div>  build.py</div>
+<div>  extra.txt</div>
+<div>  optical.py</div>
+<div>  paths.txt</div>
+<div class="on">  strokes.rs</div>
+<div>  symbols.py</div>
+<div>  test.py</div>
+<div>CHANGELOG.md</div>
+<div>LICENSE</div>
+<div>README.md</div>
+</nav>
+<section>
+<div class="code">
+<div><i>9</i><b>impl</b> <em>Glyph</em> {</div>
+<div><i>10</i>    <b>fn</b> parse(line: &amp;<em>str</em>) -&gt; <em>Option</em>&lt;<em>Self</em>&gt; {</div>
+<div><i>11</i>        <b>let</b> (name, path) = line.split_once(<s>' '</s>)?;</div>
+<div><i>12</i>        <em>Some</em>(<em>Self</em> {</div>
+<div><i>13</i>            name: name.chars().next()?,</div>
+<div><i>14</i>            path: path.to_owned(),</div>
+<div><i>15</i>        })</div>
+<div><i>16</i>    }</div>
+<div><i>17</i></div>
+<div><i>18</i>    <q>/// Every M lifts the pen, so count those.</q></div>
+<div><i>19</i>    <b>fn</b> strokes(&amp;<b>self</b>) -&gt; <em>usize</em> {</div>
+<div class="on"><i>20</i>        <b>self</b>.path.matches(<s>'M'</s>).count()<u></u></div>
+<div><i>21</i>    }</div>
+<div><i>22</i>}</div>
+<div><i>23</i></div>
+<div><i>24</i><b>fn</b> main() -&gt; io::<em>Result</em>&lt;()&gt; {</div>
+<div><i>25</i>    <b>let</b> source = fs::read_to_string(<s>"paths.txt"</s>)?;</div>
+<div><i>26</i>    <b>let</b> <b>mut</b> groups: <em>BTreeMap</em>&lt;<em>usize</em>, <em>String</em>&gt; = <em>BTreeMap</em>::new();</div>
+<div><i>27</i></div>
+<div><i>28</i>    <b>for</b> glyph <b>in</b> source.lines().filter_map(<em>Glyph</em>::parse) {</div>
+<div><i>29</i>        groups.entry(glyph.strokes()).or_default().push(glyph.name);</div>
+<div><i>30</i>    }</div>
+</div>
+<div class="term"><kbd>$</kbd> rustc strokes.rs &amp;&amp; ./strokes
+<pre id="table"></pre></div>
+</section>
+</main>
+</html>
