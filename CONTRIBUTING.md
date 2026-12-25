@@ -1,22 +1,22 @@
 # Contributing
 
-Bug reports and small fixes are welcome.
+Bug reports and ideas are welcome as issues. Only collaborators can open pull requests.
 
 ## Report a problem
 
 [Open an issue](https://github.com/theleetlabs/leet-type/issues) with the text, size, app, operating system and a screenshot. Good things to report: a character that looks broken, boxes that don't join, uneven spacing, or a font that won't install.
 
-## Send a fix
+## Suggest a change
 
-Pull requests are for small fixes to the build scripts, stylesheets, checks and docs. Keep each one to a single fix, and to a single font if it's about a font.
+Open an issue for this too. If you've already found the fix, describe it or paste the lines you'd change.
 
-**Please don't send new or redrawn letters.** One person draws these fonts so that they stay consistent. If a letter bothers you, open an issue with a screenshot. If you want your own version, [change the line](README.md#change-a-letter) and build it under a different name.
+One person draws these fonts so that they stay consistent, so please don't send new or redrawn letters. If you want your own version, [change the line](README.md#change-a-letter) and build it under a different name.
 
-**Don't include built files.** Leave out `.ttf`, `.woff2`, `.zip` and the tester page. Nobody can review a font file by reading it, so the maintainer builds them from source. A check rejects pull requests from forks that contain them.
+## For collaborators
 
-## Before you open a pull request
+Keep each pull request to a single fix, and to a single font if it's about a font. Leave out built files (`.ttf`, `.woff2`, `.zip` and the tester page) unless you're making a release.
 
-Build the font you changed and run its test, for example:
+Before you open one, build the font you changed and run its test, for example:
 
 ```sh
 uv run --with-requirements requirements.txt python src/mono/build.py

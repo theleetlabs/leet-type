@@ -160,7 +160,7 @@ If you share your version, give it a different name. The license keeps "Leet Gri
 - **You need Greek, Cyrillic, Arabic or Asian scripts.** These fonts only cover Latin letters, and Leet Grid only has basic ones without accents. Vietnamese isn't fully covered. [FALLBACKS.md](FALLBACKS.md) shows how to switch to another font cleanly.
 - **You need something finished.** Sans and Mono are early previews, and Grid is a release candidate.
 
-If something looks wrong, [open an issue](https://github.com/theleetlabs/leet-type/issues) with the text, size, app and a screenshot. Small fixes are welcome too. See [CONTRIBUTING.md](CONTRIBUTING.md) first.
+If something looks wrong, [open an issue](https://github.com/theleetlabs/leet-type/issues) with the text, size, app and a screenshot. Ideas are welcome there too. Only collaborators can open pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Build and test
 
