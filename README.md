@@ -10,6 +10,7 @@
   <p>
     <a href="#download">Download</a> &middot;
     <a href="#web-usage">Web usage</a> &middot;
+    <a href="#ask-your-coding-agent">Ask your agent</a> &middot;
     <a href="#leet-grid">Leet Grid</a> &middot;
     <a href="#leet-sans">Leet Sans</a> &middot;
     <a href="#leet-mono">Leet Mono</a> &middot;
@@ -50,6 +51,38 @@ Copy the `Web` folder from the zip to your site, then link its stylesheet:
 ```
 
 The web files are small: 6.6 KB for Grid, 15.8 KB for Sans and about 21 KB for each weight of Mono.
+
+## Ask your coding agent
+
+Paste one of these into Claude Code, Codex, Cursor, Gemini CLI, Copilot or any other agent that can download and edit files. Change the first line to say which font you want and where.
+
+**For a website or app:**
+
+```text
+Use Leet Sans for the menus and buttons in this project.
+
+Download https://github.com/theleetlabs/leet-type/releases/download/v0.6/LeetType-0.6.zip
+and copy its Web folder to where this project serves static files. Put OFL.txt
+from the zip in that folder too. Load Web/fonts.css, then use these font families:
+
+- "Leet Grid" for game UI, wordmarks and short headings. Basic Latin only, no accents.
+- "Leet Sans" for menus, buttons and short paragraphs.
+- "Leet Mono" for code. It comes in weights 100, 400 and 700.
+
+Grid and Sans only have weight 400, and none of the fonts have italics, so don't
+let the browser fake them. Keep a system font as the fallback.
+```
+
+**For your editor and terminal:**
+
+```text
+Set up Leet Mono as the font in my code editor and terminal.
+
+Download https://github.com/theleetlabs/leet-type/releases/download/v0.6/LeetMono-0.6.zip
+and install the TTF files from its Desktop folder for my user account. The family
+name is "Leet Mono". Set the line height to 1.2 so box-drawing characters join up.
+Back up any settings file before you change it.
+```
 
 ## Leet Grid
 
